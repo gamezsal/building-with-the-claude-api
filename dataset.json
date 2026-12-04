@@ -1,0 +1,11 @@
+[
+  {
+    "task": "Write a Python function using boto3 that retrieves all DynamoDB table names from an AWS account and returns them as a sorted list."
+  },
+  {
+    "task": "Write a Python script that parses CloudWatch Logs JSON events and extracts all unique error codes matching the pattern 'ERR-[0-9]{4}' using regex, returning them as a deduplicated list."
+  },
+  {
+    "task": "Write a Python function using boto3 that takes an EC2 instance ID and returns a JSON object containing the instance's current state, instance type, availability zone, and all associated tag key-value pairs."
+  }
+]
