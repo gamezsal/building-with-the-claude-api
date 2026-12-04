@@ -1,14 +1,20 @@
 [
   {
-    "task": "Write a Python snippet using boto3 to retrieve all objects from an S3 bucket with a specific prefix and print their keys and sizes.",
-    "format": "python"
+    "height": "180",
+    "weight": "75",
+    "goal": "Build muscle mass for bodybuilding competition",
+    "restrictions": "None"
   },
   {
-    "task": "Parse the following CloudFormation template JSON and extract all resource logical IDs and their types: {\"AWSTemplateFormatVersion\": \"2010-09-09\", \"Resources\": {\"MyBucket\": {\"Type\": \"AWS::S3::Bucket\", \"Properties\": {\"BucketName\": \"my-bucket\"}}, \"MyRole\": {\"Type\": \"AWS::IAM::Role\", \"Properties\": {\"AssumeRolePolicyDocument\": {}}}}}",
-    "format": "json"
+    "height": "165",
+    "weight": "58",
+    "goal": "Improve endurance for marathon training",
+    "restrictions": "Vegan"
   },
   {
-    "task": "Write a regex pattern that validates AWS IAM role ARNs in the format arn:aws:iam::123456789012:role/MyRoleName and captures the account ID and role name separately.",
-    "format": "regex"
+    "height": "188",
+    "weight": "82",
+    "goal": "Lose weight while maintaining strength for soccer",
+    "restrictions": "Gluten-free, lactose intolerant"
   }
 ]

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prompt Evaluation Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; }
+    h1 { margin-bottom: 4px; }
+    .summary { background: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #1e293b; color: #ffffff; }
+    pre { white-space: pre-wrap; word-wrap: break-word; margin: 0; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Prompt Evaluation Report</h1>
+  <div class="summary">
+    <p><strong>Test Cases:</strong> 3 | <strong>Average Score:</strong> 6.50 / 10 | <strong>Pass Rate (&ge;7):</strong> 33.3%</p>
+    <p><strong>Extra Criteria:</strong></p>
+    <pre>The output should include:
+- Daily caloric total
+- Macronutrient breakdown
+- Meals with exact foods, portions, and timing</pre>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Prompt Inputs</th>
+        <th>Model Output</th>
+        <th>Score</th>
+        <th>Reasoning</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+            <tr>
+                <td>1</td>
+                <td><pre>{
+  &quot;height&quot;: &quot;180&quot;,
+  &quot;weight&quot;: &quot;75&quot;,
+  &quot;goal&quot;: &quot;Build muscle mass for bodybuilding competition&quot;,
+  &quot;restrictions&quot;: &quot;None&quot;
+}</pre></td>
+                <td><pre># Nutrition Plan for Muscle Building
+
+## Daily Calorie Target
+**~3,000-3,300 calories/day** (surplus for muscle gain)
+
+## Macronutrient Breakdown
+
+| Macro | Amount | Purpose |
+|-------|--------|---------|
+| **Protein** | 165-180g (2.2-2.4g/kg) | Muscle repair &amp; growth |
+| **Carbs** | 375-450g | Energy for training |
+| **Fat** | 83-110g | Hormone production |
+
+## Sample Daily Eating Structure
+
+### Breakfast
+- 3-4 whole eggs + 2 whites
+- Oats with banana
+- Greek yogurt
+
+### Mid-Morning Snack
+- Protein shake (whey + oats + berries)
+- Rice cakes with peanut butter
+
+### Lunch
+- Lean meat/fish (200g): chicken, beef, or salmon
+- Rice or sweet potato
+- Vegetables
+
+### Pre-Workout
+- Banana + almonds, or simple carbs
+
+### Post-Workout
+- Protein shake + fast carbs (dextrose/white rice)
+
+### Dinner
+- Lean protein (200g)
+- Complex carbs
+- Healthy fats (olive oil, avocado)
+
+### Evening Snack (optional)
+- Casein protein or cottage cheese
+
+## Key Points
+- **Track intake** for 2-3 weeks to dial in
+- **Adjust calories** if not gaining 0.5-1kg/month
+- **Stay hydrated** (3-4L daily)
+- **Consistency matters** more than perfection
+
+Would you like specific meal ideas or adjustments?</pre></td>
+                <td><strong>7/10</strong></td>
+                <td>The response successfully delivers the core requirements: a daily caloric total (3,000-3,300), detailed macronutrient breakdown with ratios appropriate for muscle building, and a structured meal plan with timing. The advice is sound and actionable. However, it falls short of the &#x27;exact foods, portions, and timing&#x27; criterion specified in the evaluation criteria. While timing is addressed (pre-workout, post-workout, etc.), portions are vague and would require users to estimate quantities. The plan would benefit from more precision (e.g., &#x27;50g oats&#x27; instead of &#x27;oats&#x27;) to enable accurate macro tracking. Additionally, the response doesn&#x27;t account for individual variables that could optimize the recommendations further.</td>
+            </tr>
+            
+            <tr>
+                <td>2</td>
+                <td><pre>{
+  &quot;height&quot;: &quot;165&quot;,
+  &quot;weight&quot;: &quot;58&quot;,
+  &quot;goal&quot;: &quot;Improve endurance for marathon training&quot;,
+  &quot;restrictions&quot;: &quot;Vegan&quot;
+}</pre></td>
+                <td><pre># Marathon Training Nutrition Plan (Vegan)
+
+## Daily Calorie Target
+With your stats (BMI ~21), you&#x27;ll need **2,400-2,800 calories/day** during training, adjusted based on workout intensity.
+
+## Key Macronutrient Priorities
+
+**Carbohydrates (55-60%)**
+- Fuel for endurance training
+- Oats, quinoa, brown rice, sweet potatoes, whole grain pasta
+- Timing: 3-4 hours before long runs; carbs + protein within 30 min after
+
+**Protein (1.2-1.6g per kg body weight = 70-93g/day)**
+- Tofu, tempeh, legumes (lentils, chickpeas, beans)
+- Plant-based protein powder, nuts, seeds
+- Distribute across meals for better recovery
+
+**Healthy Fats (20-25%)**
+- Avocados, nuts, seeds, olive oil, nut butters
+
+## Sample Daily Structure
+
+| Meal | Ideas |
+|------|-------|
+| **Breakfast** | Oatmeal + banana + almond butter + chia seeds |
+| **Snack** | Hummus + veggies or trail mix |
+| **Lunch** | Lentil pasta + roasted vegetables + tahini dressing |
+| **Pre-run** | Banana + dates (if running &lt;90 min) |
+| **Post-run** | Smoothie: plant protein + berries + spinach + oat milk |
+| **Dinner** | Tofu stir-fry + brown rice + edamame |
+
+## Special Considerations
+- **Hydration**: 2.5-3L water daily (more on run days)
+- **Iron**: Include fortified cereals, lentils, blackstrap molasses
+- **B12**: Supplement or use fortified foods
+- **Electrolytes**: Coconut water, salt for long runs (90+ min)
+
+Would you like specific meal prep ideas or a detailed weekly plan?</pre></td>
+                <td><strong>6/10</strong></td>
+                <td>The response demonstrates strong foundational knowledge of vegan endurance nutrition and appropriately addresses the marathon training goal with relevant considerations. The macronutrient percentages (55-60% carbs, 1.2-1.6g protein/kg, 20-25% fats) are evidence-based for endurance athletes. However, the evaluation criteria explicitly require &#x27;exact foods, portions, and timing,&#x27; which the output only partially delivers. The sample meal structure is helpful but lacks quantification (e.g., &#x27;1 cup oats + 2 tbsp almond butter + 1 medium banana&#x27;), preventing users from independently verify macronutrient alignment. The offer for &#x27;detailed weekly plan&#x27; at the end suggests the model recognizes this limitation but doesn&#x27;t fulfill it in the current response.</td>
+            </tr>
+            
+            <tr>
+                <td>3</td>
+                <td><pre>{
+  &quot;height&quot;: &quot;188&quot;,
+  &quot;weight&quot;: &quot;82&quot;,
+  &quot;goal&quot;: &quot;Lose weight while maintaining strength for soccer&quot;,
+  &quot;restrictions&quot;: &quot;Gluten-free, lactose intolerant&quot;
+}</pre></td>
+                <td><pre># Nutrition Plan for Weight Loss + Soccer Performance
+
+## Calorie Target
+- **Daily intake:** ~2,200-2,400 calories (moderate deficit for your 82kg weight)
+- Adjust based on training intensity
+
+## Macronutrient Balance
+- **Protein:** 140-165g daily (1.7-2g per kg) — critical for strength maintenance
+- **Carbs:** 220-280g — fuel for soccer performance
+- **Fat:** 60-75g — hormonal health
+
+## Best Foods by Category
+
+### Proteins
+- Chicken, turkey, lean beef
+- Fish (salmon, cod) — bonus omega-3s
+- Eggs, egg whites
+- Greek yogurt (lactose-free brands)
+- Legumes, tofu
+
+### Carbs (prioritize around training)
+- Rice, sweet potatoes, oats
+- Quinoa, buckwheat
+- Fruits (banana, berries, orange)
+- Gluten-free bread/pasta
+
+### Fats
+- Olive oil, avocado
+- Nuts, seeds
+- Fatty fish
+
+### Vegetables
+- All are great — unlimited
+
+## Practical Tips
+- **Pre-game:** Carbs + protein (rice + chicken)
+- **Post-workout:** Protein + carbs within 30-60 min
+- Check labels for hidden gluten &amp; lactose
+- Meal prep on weekends
+
+Would you like a sample day of meals or help with specific recipes?</pre></td>
+                <td><strong>6.5/10</strong></td>
+                <td>The response demonstrates solid nutritional knowledge and appropriately addresses the stated restrictions and dual goals. The macronutrient framework is well-reasoned for an athlete in a caloric deficit. However, it falls short of the evaluation criteria by not providing the requested &#x27;meals with exact foods, portions, and timing&#x27;—instead offering to provide them later. The caloric calculation lacks transparency, and important considerations for gluten-free athletes (micronutrient gaps) are omitted. The response reads more as a template than a personalized plan.</td>
+            </tr>
+            
+    </tbody>
+  </table>
+</body>
+</html>
