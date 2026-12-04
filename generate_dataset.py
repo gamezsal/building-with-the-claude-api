@@ -36,15 +36,20 @@ def chat(messages, system=None, temperature=1.0, stop_sequences=None):
 
 
 def generate_dataset():
+    """Generate AWS evaluation tasks with 'task' and 'format' ('python', 'json', or 'regex') fields."""
     prompt = """
-Generate an evaluation dataset of 3 realistic AWS developer tasks.
-Each task should require a solution in Python, JSON, or Regex, and should be
-concise and self-contained without needing external files.
+Generate an evaluation dataset of 3 realistic AWS developer tasks covering a mix
+of Python, JSON, and Regex solutions. Each task should be concise and
+self-contained without needing external files.
 
-Return ONLY a valid JSON array of objects, where each object has a single "task" key.
+Return ONLY a valid JSON array of objects, where each object has a "task" key
+and a "format" key set to "python", "json", or "regex".
 Example format:
 [
-  {"task": "Write a Python snippet using boto3 to list S3 bucket names."}
+  {
+    "task": "Write a Python snippet using boto3 to list S3 bucket names.",
+    "format": "python"
+  }
 ]
 """.strip()
 
@@ -54,7 +59,14 @@ Example format:
     add_assistant_message(messages, "```json")
 
     raw_response = chat(messages, temperature=0.7, stop_sequences=["```"])
-    return json.loads(raw_response)
+    dataset = json.loads(raw_response)
+
+    valid_formats = {"python", "json", "regex"}
+    for item in dataset:
+        if "task" not in item or item.get("format") not in valid_formats:
+            raise ValueError(f"Invalid dataset entry: {item}")
+
+    return dataset
 
 
 # --- Generate and save dataset.json ---

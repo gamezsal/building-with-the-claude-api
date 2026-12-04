@@ -1,11 +1,14 @@
 [
   {
-    "task": "Write a Python function using boto3 that retrieves all DynamoDB table names from an AWS account and returns them as a sorted list."
+    "task": "Write a Python snippet using boto3 to retrieve all objects from an S3 bucket with a specific prefix and print their keys and sizes.",
+    "format": "python"
   },
   {
-    "task": "Write a Python script that parses CloudWatch Logs JSON events and extracts all unique error codes matching the pattern 'ERR-[0-9]{4}' using regex, returning them as a deduplicated list."
+    "task": "Parse the following CloudFormation template JSON and extract all resource logical IDs and their types: {\"AWSTemplateFormatVersion\": \"2010-09-09\", \"Resources\": {\"MyBucket\": {\"Type\": \"AWS::S3::Bucket\", \"Properties\": {\"BucketName\": \"my-bucket\"}}, \"MyRole\": {\"Type\": \"AWS::IAM::Role\", \"Properties\": {\"AssumeRolePolicyDocument\": {}}}}}",
+    "format": "json"
   },
   {
-    "task": "Write a Python function using boto3 that takes an EC2 instance ID and returns a JSON object containing the instance's current state, instance type, availability zone, and all associated tag key-value pairs."
+    "task": "Write a regex pattern that validates AWS IAM role ARNs in the format arn:aws:iam::123456789012:role/MyRoleName and captures the account ID and role name separately.",
+    "format": "regex"
   }
 ]
