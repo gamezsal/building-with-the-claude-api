@@ -1,20 +1,20 @@
 [
   {
-    "height": "178",
+    "height": "180",
     "weight": "75",
-    "goal": "Muscle gain and strength training",
-    "restrictions": "Lactose intolerant"
+    "goal": "Build muscle mass for strength training",
+    "restrictions": "Vegetarian"
   },
   {
     "height": "165",
     "weight": "58",
-    "goal": "Endurance running performance",
-    "restrictions": "Vegetarian"
+    "goal": "Improve endurance for marathon running",
+    "restrictions": "Gluten-free"
   },
   {
     "height": "188",
-    "weight": "92",
-    "goal": "Fat loss while maintaining muscle",
-    "restrictions": "Gluten free, nut allergy"
+    "weight": "82",
+    "goal": "Reduce body fat for boxing competition",
+    "restrictions": "Dairy intolerance"
   }
 ]
