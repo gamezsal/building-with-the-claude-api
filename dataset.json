@@ -2,19 +2,19 @@
   {
     "height": "180",
     "weight": "75",
-    "goal": "Build muscle mass for strength training",
-    "restrictions": "Vegetarian"
+    "goal": "Build muscle mass for bodybuilding competition",
+    "restrictions": "None"
   },
   {
     "height": "165",
     "weight": "58",
-    "goal": "Improve endurance for marathon running",
-    "restrictions": "Gluten-free"
+    "goal": "Improve endurance for marathon training",
+    "restrictions": "Vegetarian, gluten-free"
   },
   {
     "height": "188",
     "weight": "82",
-    "goal": "Reduce body fat for boxing competition",
-    "restrictions": "Dairy intolerance"
+    "goal": "Reduce body fat for basketball season",
+    "restrictions": "Lactose intolerant"
   }
 ]
