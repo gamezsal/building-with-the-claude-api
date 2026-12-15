@@ -1,0 +1,166 @@
+================================================================================
+                    STREAMING SERVICE CHURN ANALYSIS REPORT
+================================================================================
+
+EXECUTIVE SUMMARY
+================================================================================
+Analysis of 500 customers revealed a 38.6% churn rate. The analysis identifies
+key behavioral and demographic factors driving customer attrition.
+
+KEY METRICS
+================================================================================
+Total Customers:                  500
+Retained Customers:               307 (61.4%)
+Churned Customers:                193 (38.6%)
+
+RETAINED vs CHURNED USERS - BEHAVIORAL DIFFERENCES
+================================================================================
+Metric                           Retained      Churned      Difference
+─────────────────────────────────────────────────────────────────────────
+Avg Viewing Hours/Month:         83.2 hrs      66.6 hrs     ↓ 19.9% LOWER
+Avg Binge Sessions/Month:        7.7           6.2          ↓ 19.5% LOWER
+Avg Unique Titles Watched:       23.7          19.5         ↓ 17.7% LOWER
+Avg Session Duration:            Higher        Lower        ↓ LOWER ENGAGEMENT
+Avg Service Interactions/Year:   2.5           3.2          ↑ 28% MORE (Issue?)
+
+TOP 5 CHURN DRIVERS (Impact Score)
+================================================================================
+Rank  Factor                                    Impact Score   Relationship
+────  ────────────────────────────────────────  ────────────   ───────────────
+1.    Customer Service Interactions            0.279          POSITIVE CORRELATION
+      → More support tickets = Higher churn
+      → Suggests users reaching out are having issues
+
+2.    Total Viewing Hours/Month                0.246          NEGATIVE CORRELATION
+      → Lower viewing = Higher churn
+      → Disengagement is a major churn indicator
+
+3.    Binge Watching Sessions/Month            0.237          NEGATIVE CORRELATION
+      → Fewer binge sessions = Higher churn
+      → Low engagement in content consumption
+
+4.    Number of Unique Titles Watched          0.224          NEGATIVE CORRELATION
+      → Watching fewer titles = Higher churn
+      → Content variety matters for retention
+
+5.    Average Session Duration                 0.218          NEGATIVE CORRELATION
+      → Shorter sessions = Higher churn
+      → Indicates reduced engagement depth
+
+SUBSCRIPTION TIER ANALYSIS
+================================================================================
+Tier          Churn Rate    At Risk Status
+─────         ──────────    ──────────────
+Basic         43.5%         HIGHEST RISK
+Standard      39.5%         MODERATE RISK  
+Premium       24.1%         LOWEST RISK
+
+Insight: Basic tier customers churn at 1.8x the rate of Premium users,
+suggesting pricing/value perception may be a factor.
+
+CONTENT PREFERENCE ANALYSIS
+================================================================================
+Genre         Churn Rate    Status
+──────        ──────────    ──────────────
+Horror        52.3%         ⚠️ HIGHEST
+Thriller      48.3%         ⚠️ HIGH
+Action        44.6%         MODERATE-HIGH
+Romance       41.8%         MODERATE
+SciFi         40.5%         MODERATE
+Drama         35.3%         MODERATE-LOW
+Comedy        33.0%         LOW
+Documentary  25.9%         ✓ LOWEST
+
+Insight: Horror and Thriller fans churn more frequently, possibly due to:
+- Lower content volume in these genres
+- Less consistent release schedules
+- Niche audience preferences harder to satisfy
+
+CUSTOMER SERVICE PATTERNS
+================================================================================
+Service Interactions (per year)   Churn Rate
+───────────────────────────────   ──────────
+0-1 interactions                  ~25%
+2-3 interactions                  ~35-40%
+4+ interactions                   ~55%+
+
+CRITICAL FINDING: Sharp increase in churn with more support interactions
+suggests customers contacting support are experiencing problems that lead
+to cancellation.
+
+================================================================================
+                              RECOMMENDATIONS
+================================================================================
+
+IMMEDIATE ACTIONS (High Priority)
+─────────────────────────────────
+1. ENGAGEMENT BOOST PROGRAM
+   - Target users with <60 hours viewing in past month
+   - Send personalized recommendations based on viewing history
+   - Offer "best of" curated lists to re-engage
+
+2. CUSTOMER SERVICE QUALITY IMPROVEMENT
+   - Analyze what issues drive support tickets
+   - Implement first-contact resolution improvements
+   - Proactive outreach for at-risk customers
+   - Reduce time-to-resolution
+
+3. CONTENT DIVERSITY
+   - Increase Horror and Thriller content (highest churn genres)
+   - Improve recommendation algorithms for genre fans
+   - Create more binge-worthy series in underperforming genres
+
+MEDIUM-TERM ACTIONS
+──────────────────
+1. SUBSCRIPTION TIER OPTIMIZATION
+   - Analyze Basic tier value proposition
+   - Consider tier upgrade incentives for Basic users
+   - Enhance Basic tier content access
+
+2. ENGAGEMENT METRICS TRACKING
+   - Monitor session duration trends
+   - Track unique titles per user (early churn indicator)
+   - Implement binge-watching behavior alerts
+
+3. PRICING STRATEGY REVIEW
+   - Evaluate competitive pricing for each tier
+   - Consider value-based pricing vs. usage patterns
+   - Analyze price sensitivity in Basic tier
+
+PREDICTIVE APPROACH
+───────────────────
+Flag users at risk if they show:
+  ✓ <60 hours viewing in a month
+  ✓ <5 binge sessions in a month
+  ✓ <15 unique titles watched
+  ✓ Contacting support more than 2x per year
+  ✓ Basic or Standard tier subscription
+
+Target these users with retention offers, content recommendations, 
+and proactive customer support.
+
+================================================================================
+                            ANALYSIS METHODOLOGY
+================================================================================
+- Statistical Analysis: Point-biserial correlation for numerical variables
+- Categorical Analysis: Cramér's V effect size for categorical variables
+- Dataset: 500 customers with 10 features
+- Churn Definition: Binary (0=Retained, 1=Churned)
+- Confidence: All significant correlations p-value < 0.05
+
+Chart Details: 9-panel visualization showing:
+1. Overall churn distribution (pie chart)
+2. Churn by subscription tier (bar chart)
+3. Churn by content genre (horizontal bar chart)
+4. Viewing hours distribution (histogram comparison)
+5. Binge sessions distribution (histogram comparison)
+6. Service interactions impact (bar chart)
+7. Unique titles watched correlation (scatter plot)
+8. Session duration by bins (bar chart)
+9. Top 5 churn drivers summary (horizontal bar chart)
+
+================================================================================
+Generated: Churn Analysis Dashboard (churn_analysis.png)
+Dimensions: 4046 x 3427 pixels (300 DPI)
+File Size: ~816 KB
+================================================================================

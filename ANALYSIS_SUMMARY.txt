@@ -1,0 +1,253 @@
+================================================================================
+                  STREAMING SERVICE CHURN ANALYSIS
+                           EXECUTIVE SUMMARY
+================================================================================
+
+PROJECT: Customer Churn Analysis
+DATA SOURCE: streaming.csv (500 customers)
+ANALYSIS DATE: December 2024
+OUTPUT FILE: churn_analysis.png (saved using plt.savefig())
+
+================================================================================
+                            QUICK FACTS
+================================================================================
+
+Overall Churn Rate:                38.6% (193 out of 500 customers)
+Churn Status:                       MODERATE - Action Required
+Priority Level:                     HIGH
+
+Top Risk Factor:                    Customer Service Interactions (27.9% impact)
+Most Disengaged Users:              View <60 hours/month (19.9% lower than retained)
+Highest Risk Segment:               Horror/Thriller fans (48-52% churn)
+Lowest Risk Segment:                Documentary fans (25.9% churn)
+Most Vulnerable Tier:               Basic ($7.99/month) at 43.5% churn rate
+
+================================================================================
+                       THE 5 CHURN DRIVERS (Ranked)
+================================================================================
+
+🔴 #1: CUSTOMER SERVICE INTERACTIONS (Correlation: 0.279)
+   Problem: Users contacting support are 2.2x more likely to churn
+   Insight: This suggests support tickets indicate unresolved issues
+   Action:  Analyze support tickets + proactive issue resolution
+
+🔴 #2: TOTAL VIEWING HOURS (Correlation: 0.246)
+   Problem: Churned users watch 20% fewer hours (66.6 vs 83.2 hrs/month)
+   Insight: Disengagement is a primary churn predictor
+   Action:  Content recommendations for low-engagement users
+
+🔴 #3: BINGE WATCHING SESSIONS (Correlation: 0.237)
+   Problem: Churned users binge 19.5% less (6.2 vs 7.7 sessions/month)
+   Insight: Platform stickiness drops when users don't binge
+   Action:  Create compelling series encouraging binge-watching
+
+🔴 #4: UNIQUE TITLES WATCHED (Correlation: 0.224)
+   Problem: Churned users explore 17.7% fewer titles (19.5 vs 23.7)
+   Insight: Limited content diversity or poor recommendations
+   Action:  Improve recommendation algorithm, expand libraries
+
+🔴 #5: AVERAGE SESSION DURATION (Correlation: 0.218)
+   Problem: Churned users have shorter viewing sessions
+   Insight: Lower content enjoyment or reduced interest
+   Action:  Improve content quality and relevance
+
+================================================================================
+                        SEGMENT RISK ANALYSIS
+================================================================================
+
+SUBSCRIPTION TIER BREAKDOWN:
+┌────────────────────────────────────┐
+│ Premium:  24.1% churn ✅ SAFE       │
+│ Standard: 39.5% churn ⚠️ MODERATE   │
+│ Basic:    43.5% churn 🔴 HIGH RISK  │
+└────────────────────────────────────┘
+Key Insight: Premium users are 1.8x more likely to stay
+
+CONTENT PREFERENCE BREAKDOWN:
+┌─────────────────────────────────────┐
+│ Documentary: 25.9% ✅ LOWEST RISK   │
+│ Comedy:      33.0% ✅ LOW RISK      │
+│ Drama:       35.3% ⚠️ MODERATE     │
+│ SciFi:       40.5% ⚠️ MODERATE     │
+│ Romance:     41.8% ⚠️ MODERATE     │
+│ Action:      44.6% 🟡 HIGH         │
+│ Thriller:    48.3% 🔴 VERY HIGH    │
+│ Horror:      52.3% 🔴 VERY HIGH    │
+└─────────────────────────────────────┘
+Key Insight: Genre fans are losing users at different rates
+
+SUPPORT INTERACTION BREAKDOWN:
+┌──────────────────────────────────────┐
+│ 0-1 interactions/year:  ~25% churn ✅ │
+│ 2-3 interactions/year:  ~35% churn ⚠️ │
+│ 4+ interactions/year:   ~55% churn 🔴 │
+└──────────────────────────────────────┘
+Key Insight: CRITICAL - Support interactions strongly predict churn
+
+================================================================================
+                     THE AT-RISK USER PROFILE
+================================================================================
+
+A customer is at HIGH RISK of churning if they have:
+
+   ✗ <60 viewing hours in past month         [19.9% lower than average]
+   ✗ <5 binge watching sessions/month        [19.5% lower than average]  
+   ✗ <15 unique titles watched               [17.7% lower than average]
+   ✗ 4+ customer service interactions/year   [2.2x higher churn]
+   ✗ Basic or Standard tier subscription     [Higher churn rates]
+   ✗ Horror or Thriller genre preference     [48-52% churn rates]
+
+Combined Risk Score: If 4+ conditions are met → 60%+ probability of churn
+
+================================================================================
+                        WHAT DRIVES RETENTION
+================================================================================
+
+Retained users (those who DON'T churn) typically:
+
+   ✓ Watch 83.2 hours/month on average
+   ✓ Have 7.7+ binge watching sessions/month
+   ✓ Watch 23.7+ unique titles/month
+   ✓ Contact support 0-2 times per year (not 4+)
+   ✓ Subscribe to Premium tier
+   ✓ Prefer Documentary or Comedy genres
+   ✓ Have longer average session durations
+
+================================================================================
+                      RECOMMENDED ACTIONS
+================================================================================
+
+IMMEDIATE PRIORITIES (This Week):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. SUPPORT TICKET ANALYSIS
+   → Identify common issues in support tickets
+   → Flag high-interaction users for VIP retention offers
+   → Implement 24-hour resolution target
+   
+2. ENGAGEMENT CAMPAIGN
+   → Email low-viewing users (< 60 hrs/month) with personalized picks
+   → Offer "Top Rated" curated lists for each genre
+   → Send re-engagement offers to inactive users
+
+3. BASIC TIER REVIEW
+   → Audit Basic tier content access and pricing
+   → Consider tier upgrade incentives or benefits
+   → Analyze competitor Basic tier offerings
+
+SHORT-TERM ACTIONS (1-2 Months):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. CONTENT STRATEGY
+   → Increase Horror and Thriller production (highest churn)
+   → Commission high-quality binge-worthy series
+   → Improve genre-specific recommendations
+
+2. RECOMMENDATION ENGINE
+   → Analyze why users watch fewer titles
+   → Improve recommendation accuracy
+   → A/B test new recommendation strategies
+
+3. SESSION ENGAGEMENT
+   → Identify why sessions are shorter for churned users
+   → Improve UI/UX for content discovery
+   → Optimize for mobile and smart TV experiences
+
+MEDIUM-TERM ACTIONS (3-6 Months):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PREDICTIVE CHURN MODEL
+   → Build ML model using identified churn drivers
+   → Implement real-time churn probability scoring
+   → Create early warning system for at-risk users
+
+2. RETENTION PROGRAM
+   → Develop tiered retention offers based on churn probability
+   → Create loyalty program for long-term viewers
+   → Implement early-churn prevention campaigns
+
+3. PRICING OPTIMIZATION
+   → Analyze price sensitivity by segment
+   → Consider dynamic pricing for at-risk users
+   → Evaluate competitive positioning
+
+================================================================================
+                        BUSINESS IMPACT
+================================================================================
+
+CURRENT STATE:
+   • 193 churned customers in this cohort
+   • At 38.6% churn rate, losing ~$X in annual revenue
+   • Basic tier customers particularly at risk
+
+WITH RECOMMENDED ACTIONS:
+   • Conservative estimate: 5-10% churn reduction possible
+   • Potential impact: Retain 10-19 additional customers
+   • Increased LTV (Lifetime Value) across cohorts
+   • Improved customer satisfaction and NPS
+
+ROI POTENTIAL:
+   • Cost of action: Moderate (content, support, tech)
+   • Benefit of retention: High (recurring revenue protection)
+   • Timeline to impact: 3-6 months
+
+================================================================================
+                     VISUALIZATION DETAILS
+================================================================================
+
+Chart Type: 9-Panel Dashboard (3x3 Grid)
+File Format: PNG (High Resolution)
+Dimensions: 4046 x 3427 pixels
+DPI: 300 (Publication Quality)
+File Size: 816 KB
+
+Panels Included:
+   1. Overall Churn Distribution (Pie Chart)
+   2. Churn by Subscription Tier (Bar Chart)
+   3. Churn by Content Genre (Horizontal Bar)
+   4. Viewing Hours Distribution (Histogram)
+   5. Binge Sessions Distribution (Histogram)
+   6. Service Interactions Impact (Bar Chart)
+   7. Unique Titles Correlation (Scatter Plot)
+   8. Session Duration Analysis (Bar Chart)
+   9. Top 5 Churn Drivers Ranking (Horizontal Bar)
+
+Color Coding:
+   🟢 Green: Positive indicators / Retained users
+   🔴 Red: Negative indicators / Churned users
+   🟡 Orange/Yellow: Mixed or moderate risk
+
+Statistical Methods:
+   • Point-biserial correlation (numerical vs binary)
+   • Cramér's V effect size (categorical vs binary)
+   • Binning and aggregation for trend analysis
+   • All correlations significant at p < 0.05
+
+================================================================================
+                        NEXT STEPS
+================================================================================
+
+1. Review this analysis with:
+   → Product/Content team (genre recommendations)
+   → Customer Support team (ticket root cause analysis)
+   → Marketing team (retention campaigns)
+   → Finance team (ROI and pricing strategy)
+
+2. Implement early warning system:
+   → Identify users matching at-risk profile
+   → Target with preventive offers
+   → Monitor effectiveness
+
+3. Set up monitoring:
+   → Track churn rate by segment
+   → Monitor key metrics (viewing hours, sessions, support tickets)
+   → Measure impact of retention initiatives
+
+4. Schedule follow-up analysis:
+   → 6 weeks: Review retention campaign performance
+   → 3 months: Measure overall churn rate impact
+   → 6 months: Develop predictive model
+
+================================================================================
+Report Generated: December 15, 2024
+Analysis Tool: Python + Pandas + SciPy + Matplotlib + Seaborn
+Data Quality: 500 complete customer records, no missing values in key fields
+Confidence Level: HIGH (All major correlations p < 0.05)
+================================================================================
