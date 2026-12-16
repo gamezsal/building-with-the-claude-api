@@ -2,7 +2,7 @@
 
 Hands-on Jupyter notebooks and reference implementations tracking progress through Anthropic's **Building with the Claude API** course on Claude Academy (Lessons 1–67).
 
-> **Status:** In progress — completed through **Lesson 40 of 67** (*Image support*). Will be updated with remaining modules through Lesson 67.
+> **Status:** In progress — completed hands-on labs through **Lesson 56** (MCP module) and actively progressing through **Lesson 59 of 67** (*Claude Code in action*) on Claude Academy (conceptual walkthrough for the final module; starter project archive is not provided on the lesson page).
 
 ---
 
@@ -20,6 +20,7 @@ Hands-on Jupyter notebooks and reference implementations tracking progress throu
 | `005_hybrid.ipynb` | Lesson 38 | Multi-index `Retriever` combining `VectorIndex` and `BM25Index` via **Reciprocal Rank Fusion (RRF)** (`k_rrf=60`) |
 | `001_thinking.ipynb` | Lesson 39 | Extended thinking (`budget_tokens >= 1024`, `max_tokens > budget_tokens`), cryptographic `signature` verification, and `redacted_thinking` test-trigger handling |
 | `002_images.ipynb` | Lesson 40 | Multimodal vision with base64 `image` + `text` blocks, token sizing, and 5-step satellite property wildfire risk assessment |
+| `mcp/mcp_server.py` & `mcp/mcp_client.py` | MCP Module (through Lesson 56) | MCP server tools (`read_doc_contents`, `edit_document`), resources (`docs://documents`, `docs://documents/{doc_id}`), prompt (`format` / `format_document`), and client helpers (`list_tools`, `call_tool`, `list_resources`, `read_resource`, `list_prompts`, `get_prompt`) |
 | `report.md` | Lessons 34–38 | Multi-section Annual Interdisciplinary Research Review used across RAG, BM25, and hybrid retrieval notebooks |
 | `images/` | Lesson 40 | Sample satellite property imagery (`prop1.png` through `prop7.png`) for wildfire risk evaluation |
 
@@ -35,7 +36,9 @@ Hands-on Jupyter notebooks and reference implementations tracking progress throu
 - [x] **Lessons 34–38 (`002_embeddings.ipynb`, `003_vectordb.ipynb`, `004_bm25.ipynb`, `005_hybrid.ipynb`):** Chunking, Voyage AI embeddings, `VectorIndex` semantic RAG, `BM25Index` lexical search, and RRF multi-index hybrid retrieval
 - [x] **Lesson 39 (`001_thinking.ipynb`):** Extended thinking (`budget_tokens`, `signature`, `redacted_thinking`)
 - [x] **Lesson 40 (`002_images.ipynb` & `images/`):** Multimodal image blocks, token calculation, and multi-step satellite wildfire risk prompting
-- [ ] **Lessons 41–67:** PDF support, prompt caching, Model Context Protocol (MCP), and production patterns *(upcoming)*
+- [x] **Lessons 41–56 (PDFs, Prompt Caching & Model Context Protocol):** Completed MCP server/client tools, resources, and prompts (`mcp_server.py`, `mcp_client.py`) and passed the MCP module quiz
+- [x] **Lessons 57–58 (*Anthropic apps* & *Claude Code setup*):** Reviewed Claude Code and Computer Use agent case studies; installed and verified Claude Code CLI login flow
+- [ ] **Lessons 59–67 (Conceptual Walkthrough):** *Claude Code in action* (Lesson 59) through Computer Use and final agent architecture wrap-up *(in progress)*
 
 ---
 
@@ -59,3 +62,7 @@ Hands-on Jupyter notebooks and reference implementations tracking progress throu
 - **Voyage AI Free-Tier Rate Limits:** `005_hybrid.ipynb` defaults to `voyage-4-lite` (200M free tokens) and batches all section chunks into a single `retriever.add_documents(...)` API call so runs stay well within Voyage AI's **3 RPM / 10K TPM** limit on accounts without a billing method on file.
 - **Extended Thinking Guardrails:** Always ensure `max_tokens` exceeds `thinking.budget_tokens`, preserve both `thinking` and `redacted_thinking` blocks in multi-turn histories, and evaluate prompts without thinking enabled first.
 - **Vision Prompting:** Multi-step rubrics (residence identification, canopy overhang percentage, fuel ladders, defensible space, and 1–4 risk scoring) significantly outperform single-line image prompts.
+- **Claude Code Workflows & Notes (Lesson 59 — *Claude Code in action*):**
+  - **Collaborative Partner & Memory (`CLAUDE.md`):** Run `/init` (optionally with focus instructions, such as MCP tool conventions) to generate `CLAUDE.md` across **Project** (shared in git), **Local** (personal, git-ignored), and **User** (cross-project) scopes. Use `/memory` to edit memory files and `/clear` to reset context between tasks.
+  - **Three-Step Feature Workflow:** (1) **Feed Context** by directing Claude to read relevant existing files first, (2) **Plan First** (explicitly without writing code yet), and (3) **Implement** the approved plan.
+  - **Test-Driven Development (TDD) Loop:** (1) **Feed Context**, (2) **Brainstorm Test Cases**, (3) **Write Selected Tests**, and (4) **Implement & Iterate** until all tests pass.
