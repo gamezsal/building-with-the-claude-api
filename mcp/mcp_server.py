@@ -44,9 +44,32 @@ def edit_document(
         raise ValueError(f"Doc with id {doc_id} not found")
 
     docs[doc_id] = docs[doc_id].replace(old_str, new_str)
-    
+
+# ---
+# Lesson 53 of 67: Defining resources (Building with the Claude API)
+# Enabling `@mcp.resource()` handlers to expose document data for `@document_name` mentions:
+#   - `docs://documents` (`list_docs`) -> returns all document IDs (`application/json`) for autocomplete
+#   - `docs://documents/{doc_id}` (`fetch_doc`) -> returns a single document's contents (`text/plain`)
+# ---
+   
 # TODO: Write a resource to return all doc id's
+@mcp.resource(
+    "docs://documents", 
+    mime_type="application/json"
+)
+def list_docs() -> list[str]:
+    return list(docs.keys())
+
+
 # TODO: Write a resource to return the contents of a particular doc
+@mcp.resource(
+    "docs://documents/{doc_id}", 
+    mime_type="text/plain")
+def fetch_doc(doc_id: str) -> str:
+    if doc_id not in docs:
+        raise ValueError(f"Doc with id {doc_id} not found")
+    return docs[doc_id]
+
 # TODO: Write a prompt to rewrite a doc in markdown format
 # TODO: Write a prompt to summarize a doc
 
