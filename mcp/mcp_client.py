@@ -56,13 +56,22 @@ class MCPClient:
         # TODO: Call a particular tool and return the result
         return await self.session().call_tool(tool_name, tool_input)
 
+# ---
+# Lesson 56 of 67: Prompts in the client (Building with the Claude API)
+# Added client prompt methods to discover and interpolate server prompts for `/command` usage:
+#   - `list_prompts()` -> calls `self.session().list_prompts()` and returns `result.prompts`
+#   - `get_prompt(prompt_name, args)` -> calls `self.session().get_prompt(prompt_name, args)` and returns `result.messages`
+# ---
+
     async def list_prompts(self) -> list[types.Prompt]:
         # TODO: Return a list of prompts defined by the MCP server
-        return []
+        result = await self.session().list_prompts()
+        return result.prompts
 
     async def get_prompt(self, prompt_name, args: dict[str, str]):
         # TODO: Get a particular prompt defined by the MCP server
-        return []
+        result = await self.session().get_prompt(prompt_name, args)
+        return result.messages
 # ---
 # Lesson 54 of 67: Accessing resources (Building with the Claude API)
 # Added `read_resource(self, uri: str) -> Any` to fetch MCP resources via `AnyUrl(uri)`:
